@@ -1,0 +1,95 @@
+{
+  "type": "object",
+  "properties": {
+    "pravdepodobnost_pred": {
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "pravdepodobnost_pred_zdovodnenie": {
+      "type": "string"
+    },
+    "nasledok_pred": {
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "nasledok_pred_zdovodnenie": {
+      "type": "string"
+    },
+    "pravdepodobnost_po": {
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "pravdepodobnost_po_zdovodnenie": {
+      "type": "string"
+    },
+    "nasledok_po": {
+      "enum": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        null
+      ]
+    },
+    "nasledok_po_zdovodnenie": {
+      "type": "string"
+    },
+    "mechanizmus_opatrenia": {
+      "type": "string",
+      "enum": [
+        "neznizuje",
+        "znizuje_nasledok",
+        "znizuje_oboje",
+        "znizuje_pravdepodobnost"
+      ]
+    },
+    "mechanizmus_opatrenia_zdovodnenie": {
+      "type": "string"
+    },
+    "primeranost_opatrenia": {
+      "type": "string",
+      "enum": [
+        "ciastocne",
+        "neprimerane",
+        "primerane"
+      ]
+    },
+    "primeranost_opatrenia_zdovodnenie": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "pravdepodobnost_pred",
+    "pravdepodobnost_pred_zdovodnenie",
+    "nasledok_pred",
+    "nasledok_pred_zdovodnenie",
+    "pravdepodobnost_po",
+    "pravdepodobnost_po_zdovodnenie",
+    "nasledok_po",
+    "nasledok_po_zdovodnenie",
+    "mechanizmus_opatrenia",
+    "mechanizmus_opatrenia_zdovodnenie",
+    "primeranost_opatrenia",
+    "primeranost_opatrenia_zdovodnenie"
+  ],
+  "additionalProperties": false
+}

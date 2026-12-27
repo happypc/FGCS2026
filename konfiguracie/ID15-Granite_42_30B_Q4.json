@@ -1,0 +1,68 @@
+{
+  "config_id": "ID15",
+  "package": "ID15-Granite_42_30B_Q4",
+  "model": {
+    "name": "Granite 4.2 30B",
+    "repo": "ibm-granite/granite-4.2-30b-GGUF",
+    "revision": "b9528693a048ec5dd5a93a5ffd08595e71aa66b7",
+    "format": "GGUF Q4_K_M",
+    "license": "Apache-2.0",
+    "file": "granite-4.2-30b-Q4_K_M.gguf",
+    "files": [
+      {
+        "name": "granite-4.2-30b-Q4_K_M.gguf",
+        "url": "https://huggingface.co/ibm-granite/granite-4.2-30b-GGUF/resolve/b9528693a048ec5dd5a93a5ffd08595e71aa66b7/granite-4.2-30b-Q4_K_M.gguf",
+        "bytes": 17721455328,
+        "sha256": "f299dace85d77ee0e24ca0b6720bd211b1f4cd1f65b9c0a2111e79692e29c9be"
+      }
+    ]
+  },
+  "engine": {
+    "name": "llama.cpp",
+    "build": "b13411-cuda-12.8",
+    "commit": "f48d38cc2985ac28cab5e6414623ddaedcee496d",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13411/llama-b13411-bin-ubuntu-cuda-12.8-x64.tar.gz",
+    "sha256": "db82812dc0ed62e1200087d8e5ed0ffa80c59b0aea5d762c738a98ee34fe1721",
+    "cudart_url": "https://github.com/ggml-org/llama.cpp/releases/download/b13411/cudart-llama-b13411-bin-ubuntu-cuda-12.8-x64.tar.gz",
+    "cudart_sha256": "59e078682d8ab6e56df2cff8034354dbdb24384578cb962c30335b0a92e24627"
+  },
+  "generation": {
+    "temperature": 0,
+    "seed": 0,
+    "max_tokens": 2000,
+    "enforce_schema": true,
+    "reasoning": "off",
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "expected_prompt_suffix": "<think></think>"
+  },
+  "server": {
+    "parallel": 1,
+    "ctx_per_slot": 8192,
+    "shared_dir": "~/fgcs2026/shared",
+    "disk_limit_gb": 450
+  },
+  "smoke_runs": [
+    "ID15-M2-R1",
+    "ID15-M4-R1"
+  ],
+  "runs": {
+    "ID15-M2-R1": {
+      "measurement": "M2",
+      "prompt": "v5",
+      "subset": "100",
+      "repeat": 1,
+      "calls": 100,
+      "output": "ID15-Granite_42_30B_Q4/M2_RUN1.jsonl"
+    },
+    "ID15-M4-R1": {
+      "measurement": "M4",
+      "prompt": "v5b",
+      "subset": "100",
+      "repeat": 1,
+      "calls": 100,
+      "output": "ID15-Granite_42_30B_Q4/M4_RUN1.jsonl"
+    }
+  }
+}

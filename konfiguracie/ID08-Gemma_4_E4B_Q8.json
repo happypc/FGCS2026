@@ -1,0 +1,68 @@
+{
+  "config_id": "ID08",
+  "package": "ID08-Gemma_4_E4B_Q8",
+  "model": {
+    "name": "Gemma 4 E4B",
+    "repo": "unsloth/gemma-4-E4B-it-GGUF",
+    "revision": "bfc15c382204943c3a8fff0c750b94ae2364d7a3",
+    "format": "GGUF Q8_0",
+    "license": "Apache-2.0",
+    "file": "gemma-4-E4B-it-Q8_0.gguf",
+    "files": [
+      {
+        "name": "gemma-4-E4B-it-Q8_0.gguf",
+        "url": "https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF/resolve/bfc15c382204943c3a8fff0c750b94ae2364d7a3/gemma-4-E4B-it-Q8_0.gguf",
+        "bytes": 8192953472,
+        "sha256": "f8854aa4480df62585a279e7ca0a881554fc18a41c59c4f62642d16a2ae47012"
+      }
+    ]
+  },
+  "engine": {
+    "name": "llama.cpp",
+    "build": "b13411-cuda-12.8",
+    "commit": "f48d38cc2985ac28cab5e6414623ddaedcee496d",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13411/llama-b13411-bin-ubuntu-cuda-12.8-x64.tar.gz",
+    "sha256": "db82812dc0ed62e1200087d8e5ed0ffa80c59b0aea5d762c738a98ee34fe1721",
+    "cudart_url": "https://github.com/ggml-org/llama.cpp/releases/download/b13411/cudart-llama-b13411-bin-ubuntu-cuda-12.8-x64.tar.gz",
+    "cudart_sha256": "59e078682d8ab6e56df2cff8034354dbdb24384578cb962c30335b0a92e24627"
+  },
+  "generation": {
+    "temperature": 0,
+    "seed": 0,
+    "max_tokens": 2000,
+    "enforce_schema": true,
+    "reasoning": "off",
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "expected_prompt_suffix": "<|turn>model\n"
+  },
+  "server": {
+    "parallel": 1,
+    "ctx_per_slot": 8192,
+    "shared_dir": "~/fgcs2026/shared",
+    "disk_limit_gb": 450
+  },
+  "smoke_runs": [
+    "ID08-M2-R1",
+    "ID08-M4-R1"
+  ],
+  "runs": {
+    "ID08-M2-R1": {
+      "measurement": "M2",
+      "prompt": "v5",
+      "subset": "100",
+      "repeat": 1,
+      "calls": 100,
+      "output": "ID08-Gemma_4_E4B_Q8/M2_RUN1.jsonl"
+    },
+    "ID08-M4-R1": {
+      "measurement": "M4",
+      "prompt": "v5b",
+      "subset": "100",
+      "repeat": 1,
+      "calls": 100,
+      "output": "ID08-Gemma_4_E4B_Q8/M4_RUN1.jsonl"
+    }
+  }
+}

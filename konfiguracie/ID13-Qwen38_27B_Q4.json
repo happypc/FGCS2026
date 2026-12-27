@@ -1,0 +1,118 @@
+{
+  "config_id": "ID13",
+  "package": "ID13-Qwen38_27B_Q4",
+  "model": {
+    "name": "Qwen3.8-27B",
+    "repo": "unsloth/Qwen3.8-27B-GGUF",
+    "revision": "4af51b3542f775b0a8e4b310bfb3f17e01c306c9",
+    "format": "GGUF UD-Q4_K_M",
+    "license": "Apache-2.0",
+    "file": "Qwen3.8-27B-UD-Q4_K_M.gguf",
+    "files": [
+      {
+        "name": "Qwen3.8-27B-UD-Q4_K_M.gguf",
+        "url": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/4af51b3542f775b0a8e4b310bfb3f17e01c306c9/Qwen3.8-27B-UD-Q4_K_M.gguf",
+        "bytes": 16564259744,
+        "sha256": "1bce504dfecd84153666928a41d8a66706f0158d3a317bc5196b72819d7dc529"
+      }
+    ]
+  },
+  "engine": {
+    "name": "llama.cpp",
+    "build": "b13411-cuda-12.8",
+    "commit": "f48d38cc2985ac28cab5e6414623ddaedcee496d",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13411/llama-b13411-bin-ubuntu-cuda-12.8-x64.tar.gz",
+    "sha256": "db82812dc0ed62e1200087d8e5ed0ffa80c59b0aea5d762c738a98ee34fe1721",
+    "cudart_url": "https://github.com/ggml-org/llama.cpp/releases/download/b13411/cudart-llama-b13411-bin-ubuntu-cuda-12.8-x64.tar.gz",
+    "cudart_sha256": "59e078682d8ab6e56df2cff8034354dbdb24384578cb962c30335b0a92e24627"
+  },
+  "generation": {
+    "temperature": 0,
+    "seed": 0,
+    "max_tokens": 2000,
+    "enforce_schema": true,
+    "reasoning": "off",
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "expected_prompt_suffix": "<think>\n\n</think>\n\n"
+  },
+  "server": {
+    "parallel": 1,
+    "ctx_per_slot": 8192,
+    "shared_dir": "~/fgcs2026/shared",
+    "disk_limit_gb": 100
+  },
+  "smoke_runs": [
+    "ID13-M1-R1",
+    "ID13-M3-R1",
+    "ID13-M5-R1"
+  ],
+  "stress_criteria": {
+    "reference": "ID13-M1-R1 a ID13-M3-R1 (subeznost 1)",
+    "platne": "pokles najviac 2 percentualne body",
+    "posun": "95 % interval priemerneho rozdielu (P, D pred a po) lezi v +-0,05 stupna",
+    "zhoda_s_Blue": "zmena najviac 2 percentualne body",
+    "zmenene_hodnoty": "len sa vykazu"
+  },
+  "runs": {
+    "ID13-M1-R1": {
+      "measurement": "M1",
+      "prompt": "v5",
+      "subset": "all",
+      "repeat": 1,
+      "calls": 7684,
+      "output": "ID13-Qwen38_27B_Q4/M1_RUN1.jsonl"
+    },
+    "ID13-M2-R1": {
+      "measurement": "M2",
+      "prompt": "v5",
+      "subset": "100",
+      "repeat": 1,
+      "calls": 100,
+      "output": "ID13-Qwen38_27B_Q4/M2_RUN1.jsonl"
+    },
+    "ID13-M3-R1": {
+      "measurement": "M3",
+      "prompt": "v5b",
+      "subset": "all",
+      "repeat": 1,
+      "calls": 7684,
+      "output": "ID13-Qwen38_27B_Q4/M3_RUN1.jsonl"
+    },
+    "ID13-M4-R1": {
+      "measurement": "M4",
+      "prompt": "v5b",
+      "subset": "100",
+      "repeat": 1,
+      "calls": 100,
+      "output": "ID13-Qwen38_27B_Q4/M4_RUN1.jsonl"
+    },
+    "ID13-M5-R1": {
+      "measurement": "M5",
+      "prompt": "m5",
+      "subset": "all",
+      "repeat": 1,
+      "calls": 7684,
+      "output": "ID13-Qwen38_27B_Q4/M5_RUN1.jsonl"
+    },
+    "ID13-S032-R1": {
+      "measurement": "S032",
+      "prompt": "mix",
+      "subset": "all",
+      "repeat": 1,
+      "calls": 512,
+      "concurrency": 32,
+      "output": "ID13-Qwen38_27B_Q4/S032_RUN1.jsonl"
+    },
+    "ID13-S032-R2": {
+      "measurement": "S032",
+      "prompt": "mix",
+      "subset": "all",
+      "repeat": 2,
+      "calls": 512,
+      "concurrency": 32,
+      "output": "ID13-Qwen38_27B_Q4/S032_RUN2.jsonl"
+    }
+  }
+}

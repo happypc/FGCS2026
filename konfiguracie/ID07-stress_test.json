@@ -1,0 +1,104 @@
+{
+  "config_id": "ID07",
+  "package": "ID07-stress_test",
+  "model": {
+    "name": "Granite 4.2 3B",
+    "repo": "ibm-granite/granite-4.2-3b-GGUF",
+    "revision": "c40945d71cd90f249a56985e8155551a9188dc30",
+    "file": "granite-4.2-3b-Q8_0.gguf",
+    "format": "GGUF Q8_0",
+    "bytes": 3892651552,
+    "sha256": "fbe986738041418e26de9e123ba740cb654931f85bf572a71bd01f9e6b85e53d",
+    "license": "Apache-2.0",
+    "url": "https://huggingface.co/ibm-granite/granite-4.2-3b-GGUF/resolve/c40945d71cd90f249a56985e8155551a9188dc30/granite-4.2-3b-Q8_0.gguf"
+  },
+  "engine": {
+    "name": "llama.cpp",
+    "build": "b13411-cuda-12.8",
+    "commit": "f48d38cc2985ac28cab5e6414623ddaedcee496d",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13411/llama-b13411-bin-ubuntu-cuda-12.8-x64.tar.gz",
+    "sha256": "db82812dc0ed62e1200087d8e5ed0ffa80c59b0aea5d762c738a98ee34fe1721",
+    "cudart_url": "https://github.com/ggml-org/llama.cpp/releases/download/b13411/cudart-llama-b13411-bin-ubuntu-cuda-12.8-x64.tar.gz",
+    "cudart_sha256": "59e078682d8ab6e56df2cff8034354dbdb24384578cb962c30335b0a92e24627"
+  },
+  "generation": {
+    "temperature": 0,
+    "seed": 0,
+    "max_tokens": 2000,
+    "enforce_schema": true,
+    "reasoning": "off",
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "expected_prompt_suffix": "<think></think>"
+  },
+  "server": {
+    "parallel": 1,
+    "ctx_per_slot": 8192,
+    "shared_dir": "~/fgcs2026/shared",
+    "disk_limit_gb": 100
+  },
+  "runs": {
+    "ID07-S008-R1": {
+      "measurement": "S008",
+      "prompt": "mix",
+      "subset": "all",
+      "repeat": 1,
+      "calls": 512,
+      "concurrency": 8,
+      "output": "ID07-stress_test/S008_RUN1.jsonl"
+    },
+    "ID07-S016-R1": {
+      "measurement": "S016",
+      "prompt": "mix",
+      "subset": "all",
+      "repeat": 1,
+      "calls": 512,
+      "concurrency": 16,
+      "output": "ID07-stress_test/S016_RUN1.jsonl"
+    },
+    "ID07-S032-R1": {
+      "measurement": "S032",
+      "prompt": "mix",
+      "subset": "all",
+      "repeat": 1,
+      "calls": 512,
+      "concurrency": 32,
+      "output": "ID07-stress_test/S032_RUN1.jsonl"
+    },
+    "ID07-S032-R2": {
+      "measurement": "S032",
+      "prompt": "mix",
+      "subset": "all",
+      "repeat": 2,
+      "calls": 512,
+      "concurrency": 32,
+      "output": "ID07-stress_test/S032_RUN2.jsonl"
+    },
+    "ID07-S064-R1": {
+      "measurement": "S064",
+      "prompt": "mix",
+      "subset": "all",
+      "repeat": 1,
+      "calls": 512,
+      "concurrency": 64,
+      "output": "ID07-stress_test/S064_RUN1.jsonl"
+    },
+    "ID07-S128-R1": {
+      "measurement": "S128",
+      "prompt": "mix",
+      "subset": "all",
+      "repeat": 1,
+      "calls": 512,
+      "concurrency": 128,
+      "output": "ID07-stress_test/S128_RUN1.jsonl"
+    }
+  },
+  "criteria_before_run": {
+    "reference": "ID07 M1-R1 a M3-R1, subeznost 1",
+    "platne": "pokles najviac 1 percentualny bod",
+    "posun": "95 % interval priemerneho rozdielu (P, D pred a po) lezi v +-0,05 stupna",
+    "zhoda_s_Blue": "zmena najviac 2 percentualne body",
+    "zmenene_hodnoty": "len sa vykazu"
+  }
+}

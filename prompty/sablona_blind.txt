@@ -1,0 +1,38 @@
+Independently assess the following risk. Form your own judgement from the risk description
+and the shared organizational context.
+
+Aktívum (dotknuté): {aktivum}
+Názov rizika: {nazov_rizika}
+Opis rizika (od študenta): {opis_rizika}
+Popis hrozby: {popis_hrozby}
+Popis zraniteľnosti: {popis_zranitelnosti}
+Navrhované opatrenie (od študenta): {navrhovane_opatrenia}
+
+Zdôvodnenie (pole *_zdovodnenie) napíš ku každej hodnote jednou vetou.
+
+Posúď aj PRIMERANOSŤ navrhovaného opatrenia (jednou z troch hodnôt):
+  primerane   = opatrenie priamo rieši opísanú zraniteľnosť (príčinu rizika), je realizovateľné v organizácii a deklarovaný účinok
+                na pravdepodobnosť alebo následok je vecne oprávnený;
+  ciastocne   = rieši len časť príčiny alebo je účinok nadhodnotený, alebo chýba niečo podstatné (vlastník, overovanie, rozsah);
+  neprimerane = zraniteľnosť nerieši, je nerealizovateľné alebo neúčinné, alebo deklarovaný účinok nie je oprávnený.
+
+Vráť VÝHRADNE jeden JSON objekt (žiadny sprievodný text, žiadny markdown code-block),
+presne s týmito poľami (úroveň rizika NEVRACAJ, dopočíta sa z matice):
+
+{{
+  "pravdepodobnost_pred": <celé číslo 1-5>,
+  "pravdepodobnost_pred_zdovodnenie": "<jedna veta>",
+  "nasledok_pred": <celé číslo 1-5>,
+  "nasledok_pred_zdovodnenie": "<jedna veta>",
+  "pravdepodobnost_po": <celé číslo 1-5>,
+  "pravdepodobnost_po_zdovodnenie": "<jedna veta>",
+  "nasledok_po": <celé číslo 1-5, alebo null ak opatrenie následok nemení>,
+  "nasledok_po_zdovodnenie": "<jedna veta>",
+  "mechanizmus_opatrenia": "<znizuje_pravdepodobnost|znizuje_nasledok|znizuje_oboje|neznizuje>",
+  "mechanizmus_opatrenia_zdovodnenie": "<jedna veta: čo presne opatrenie znižuje>",
+  "primeranost_opatrenia": "<primerane|ciastocne|neprimerane>",
+  "primeranost_opatrenia_zdovodnenie": "<jedna veta: prečo je opatrenie primerané, čiastočne primerané alebo neprimerané>"
+}}
+
+Škála: 1=veľmi nízka/zanedbateľný, 2=nízka/malý, 3=stredná/stredný, 4=vysoká/závažný,
+5=veľmi vysoká/katastrofický.

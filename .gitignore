@@ -1,0 +1,72 @@
+# Tajomstvá a prístupové údaje
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+id_rsa*
+id_ed25519*
+credentials*.json
+token*.json
+.netrc
+.ssh/
+
+# Texty rizík a surové odpovede modelov (súhlas študentov nepokrýva zverejnenie)
+poziadavky_*
+priklad_poziadavky*
+*.jsonl
+*.jsonl.gz
+raw/
+outputs/
+outputs_smoke/
+vystup/
+05_dataset*
+
+# Osobné a pseudonymizované údaje, prevodníky ID, hodnotenia jednotlivých expertov a študentov
+mapovanie_rizik*
+students*.csv
+*studenti*
+*student_*
+experti_odpovede*
+expertne_hodnotenia*
+autori_rizik*
+
+# Databázy a interné exporty
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+
+# Rukopisy, posudky, interné plány a poznámky
+*.docx
+*.doc
+*.xlsx
+*.xls
+*.pptx
+*.pdf
+*.tex
+~$*
+notes/
+project_config.md
+AGENTS.md
+CLAUDE.md
+.claude/
+
+# Váhy modelov, logy SLURM a servera
+*.gguf
+*.safetensors
+*.log
+*.out
+*.err
+logs/
+
+# Python, editory, systém
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.idea/
+.vscode/
+.DS_Store

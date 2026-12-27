@@ -1,0 +1,25 @@
+konfiguracia,model,platforma,parametre,format_vah,dvojica,licencia
+ID01,Claude Sonnet 4.5,Cloud,nezverejnené,API,,komerčná (API)
+ID02,Claude Sonnet 5.5,Cloud,nezverejnené,API,,komerčná (API)
+ID03,Claude Fable 5.2,Cloud,nezverejnené,API,,komerčná (API)
+ID04,gpt-6.2-sol,Cloud,nezverejnené,API,,komerčná (API)
+ID05,gpt-6.2-astra,Cloud,nezverejnené,API,,komerčná (API)
+ID06,DeepSeek V4 Pro,Cloud,"1 598,8 mld.",API,,komerčná (API); váhy MIT
+ID07,Granite 4.2 3B,Desktop 24 GB,"3,7 mld.",Q8,,Apache 2.0
+ID08,Gemma 4 E4B,Desktop 24 GB,"8,0 mld.",Q8,,Apache 2.0
+ID09,Granite 4.2 8B,Desktop 24 GB,"8,8 mld.",Q8,ID14,Apache 2.0
+ID10,Gemma 4 12B,Desktop 24 GB,"12,0 mld.",Q8,ID17,Apache 2.0
+ID11,gpt-oss-20b,Desktop 64 GB,"20,9 mld.",MXFP4,,Apache 2.0
+ID12,Gemma 4 26B-A4B (MoE),Desktop 64 GB,"25,8 mld.",Q4,ID18,Apache 2.0
+ID13,Qwen3.8-27B,Desktop 64 GB,"27,8 mld.",Q4,ID19,Apache 2.0
+ID14,Granite 4.2 8B,Server,"8,8 mld.",BF16,ID09,Apache 2.0
+ID15,Granite 4.2 30B,Desktop 64 GB,"29,3 mld.",Q4,ID20,Apache 2.0
+ID16,Gemma 4 31B,Desktop 64 GB,"31,3 mld.",Q4,ID21,Apache 2.0
+ID17,Gemma 4 12B,Server,"12,0 mld.",BF16,ID10,Apache 2.0
+ID18,Gemma 4 26B-A4B (MoE),Server,"25,8 mld.",BF16,ID12,Apache 2.0
+ID19,Qwen3.8-27B,Server,"27,8 mld.",BF16,ID13,Apache 2.0
+ID20,Granite 4.2 30B,Server,"29,3 mld.",BF16,ID15,Apache 2.0
+ID21,Gemma 4 31B,Server,"31,3 mld.",BF16,ID16,Apache 2.0
+ID22,gpt-oss-120b (MoE),Desktop 128 GB / server,"116,8 mld.",MXFP4,,Apache 2.0
+ID23,Mistral Small 4 119B (MoE),Desktop 128 GB,"119,4 mld.",Q4,ID24,Apache 2.0
+ID24,Mistral Small 4 119B (MoE),Server,"119,4 mld.",FP8,ID23,Apache 2.0

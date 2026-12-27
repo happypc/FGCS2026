@@ -1,0 +1,72 @@
+{
+  "config_id": "ID22",
+  "package": "ID22-gpt_oss_120b_MXFP4",
+  "model": {
+    "name": "gpt-oss-120b",
+    "repo": "ggml-org/gpt-oss-120b-GGUF",
+    "revision": "f59990363fbbb67f01bce03e5e7bf0929e3e320b",
+    "format": "GGUF MXFP4",
+    "license": "Apache-2.0",
+    "file": "gpt-oss-120b-MXFP4.gguf",
+    "files": [
+      {
+        "name": "gpt-oss-120b-MXFP4.gguf",
+        "url": "https://huggingface.co/ggml-org/gpt-oss-120b-GGUF/resolve/f59990363fbbb67f01bce03e5e7bf0929e3e320b/gpt-oss-120b-MXFP4.gguf",
+        "bytes": 63387346208,
+        "sha256": "582bd40f6886200101f4c4ed9f25f3fe80cc14c86e9e2b37746cd8904a0c622d"
+      }
+    ]
+  },
+  "engine": {
+    "name": "llama.cpp",
+    "build": "b13411-cuda-12.8",
+    "commit": "f48d38cc2985ac28cab5e6414623ddaedcee496d",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13411/llama-b13411-bin-ubuntu-cuda-12.8-x64.tar.gz",
+    "sha256": "db82812dc0ed62e1200087d8e5ed0ffa80c59b0aea5d762c738a98ee34fe1721",
+    "cudart_url": "https://github.com/ggml-org/llama.cpp/releases/download/b13411/cudart-llama-b13411-bin-ubuntu-cuda-12.8-x64.tar.gz",
+    "cudart_sha256": "59e078682d8ab6e56df2cff8034354dbdb24384578cb962c30335b0a92e24627"
+  },
+  "generation": {
+    "temperature": 0,
+    "seed": 0,
+    "max_tokens": 2000,
+    "enforce_schema": true,
+    "reasoning": "on",
+    "chat_template_kwargs": {
+      "reasoning_effort": "low"
+    },
+    "expected_prompt_suffix": "<|start|>assistant",
+    "expected_prompt_contains": [
+      "Reasoning: low"
+    ],
+    "merge_system": true
+  },
+  "server": {
+    "parallel": 1,
+    "ctx_per_slot": 8192,
+    "shared_dir": "~/fgcs2026/shared",
+    "disk_limit_gb": 550
+  },
+  "smoke_runs": [
+    "ID22-M2-R1",
+    "ID22-M4-R1"
+  ],
+  "runs": {
+    "ID22-M2-R1": {
+      "measurement": "M2",
+      "prompt": "v5",
+      "subset": "100",
+      "repeat": 1,
+      "calls": 100,
+      "output": "ID22-gpt_oss_120b_MXFP4/M2_RUN1.jsonl"
+    },
+    "ID22-M4-R1": {
+      "measurement": "M4",
+      "prompt": "v5b",
+      "subset": "100",
+      "repeat": 1,
+      "calls": 100,
+      "output": "ID22-gpt_oss_120b_MXFP4/M4_RUN1.jsonl"
+    }
+  }
+}

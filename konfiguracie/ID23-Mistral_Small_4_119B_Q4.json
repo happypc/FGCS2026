@@ -1,0 +1,131 @@
+{
+  "config_id": "ID23",
+  "package": "ID23-Mistral_Small_4_119B_Q4",
+  "model": {
+    "name": "Mistral Small 4 119B",
+    "repo": "unsloth/Mistral-Small-4-119B-2603-GGUF",
+    "revision": "bd93c721735aa32c035c0f19e738cb3371fd56ff",
+    "format": "GGUF UD-Q4_K_M",
+    "license": "Apache-2.0",
+    "file": "Mistral-Small-4-119B-2603-UD-Q4_K_M-00001-of-00003.gguf",
+    "files": [
+      {
+        "name": "Mistral-Small-4-119B-2603-UD-Q4_K_M-00001-of-00003.gguf",
+        "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/bd93c721735aa32c035c0f19e738cb3371fd56ff/UD-Q4_K_M/Mistral-Small-4-119B-2603-UD-Q4_K_M-00001-of-00003.gguf",
+        "bytes": 7875616,
+        "sha256": "fd3cc46082e4e64eb623eea4611b02583d1de4c20a59411bf1820925d5117dfe"
+      },
+      {
+        "name": "Mistral-Small-4-119B-2603-UD-Q4_K_M-00002-of-00003.gguf",
+        "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/bd93c721735aa32c035c0f19e738cb3371fd56ff/UD-Q4_K_M/Mistral-Small-4-119B-2603-UD-Q4_K_M-00002-of-00003.gguf",
+        "bytes": 49299298464,
+        "sha256": "f357d8dc029824fa4515ae60d7a8b7e108546763614f16c00a1b4ea0cd94145c"
+      },
+      {
+        "name": "Mistral-Small-4-119B-2603-UD-Q4_K_M-00003-of-00003.gguf",
+        "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/bd93c721735aa32c035c0f19e738cb3371fd56ff/UD-Q4_K_M/Mistral-Small-4-119B-2603-UD-Q4_K_M-00003-of-00003.gguf",
+        "bytes": 24456006464,
+        "sha256": "9dc960d67fb1ef23029d24878b4cf6c63b743ab26cf9137402549591bd770c50"
+      }
+    ]
+  },
+  "engine": {
+    "name": "llama.cpp",
+    "build": "b13411-cuda-12.8",
+    "commit": "f48d38cc2985ac28cab5e6414623ddaedcee496d",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13411/llama-b13411-bin-ubuntu-cuda-12.8-x64.tar.gz",
+    "sha256": "db82812dc0ed62e1200087d8e5ed0ffa80c59b0aea5d762c738a98ee34fe1721",
+    "cudart_url": "https://github.com/ggml-org/llama.cpp/releases/download/b13411/cudart-llama-b13411-bin-ubuntu-cuda-12.8-x64.tar.gz",
+    "cudart_sha256": "59e078682d8ab6e56df2cff8034354dbdb24384578cb962c30335b0a92e24627"
+  },
+  "generation": {
+    "temperature": 0,
+    "seed": 0,
+    "max_tokens": 2000,
+    "enforce_schema": true,
+    "reasoning": "off",
+    "chat_template_kwargs": {
+      "reasoning_effort": "none"
+    },
+    "expected_prompt_suffix": "[/INST]",
+    "merge_system": true
+  },
+  "server": {
+    "parallel": 1,
+    "ctx_per_slot": 8192,
+    "shared_dir": "~/fgcs2026/shared",
+    "disk_limit_gb": 300
+  },
+  "smoke_runs": [
+    "ID23-M1-R1",
+    "ID23-M3-R1",
+    "ID23-M5-R1"
+  ],
+  "stress_criteria": {
+    "reference": "ID23-M1-R1 a ID23-M3-R1 (subeznost 1)",
+    "platne": "pokles najviac 2 percentualne body",
+    "posun": "95 % interval priemerneho rozdielu (P, D pred a po) lezi v +-0,05 stupna",
+    "zhoda_s_Blue": "zmena najviac 2 percentualne body",
+    "zmenene_hodnoty": "len sa vykazu"
+  },
+  "runs": {
+    "ID23-M1-R1": {
+      "measurement": "M1",
+      "prompt": "v5",
+      "subset": "all",
+      "repeat": 1,
+      "calls": 7684,
+      "output": "ID23-Mistral_Small_4_119B_Q4/M1_RUN1.jsonl"
+    },
+    "ID23-M2-R1": {
+      "measurement": "M2",
+      "prompt": "v5",
+      "subset": "100",
+      "repeat": 1,
+      "calls": 100,
+      "output": "ID23-Mistral_Small_4_119B_Q4/M2_RUN1.jsonl"
+    },
+    "ID23-M3-R1": {
+      "measurement": "M3",
+      "prompt": "v5b",
+      "subset": "all",
+      "repeat": 1,
+      "calls": 7684,
+      "output": "ID23-Mistral_Small_4_119B_Q4/M3_RUN1.jsonl"
+    },
+    "ID23-M4-R1": {
+      "measurement": "M4",
+      "prompt": "v5b",
+      "subset": "100",
+      "repeat": 1,
+      "calls": 100,
+      "output": "ID23-Mistral_Small_4_119B_Q4/M4_RUN1.jsonl"
+    },
+    "ID23-M5-R1": {
+      "measurement": "M5",
+      "prompt": "m5",
+      "subset": "all",
+      "repeat": 1,
+      "calls": 7684,
+      "output": "ID23-Mistral_Small_4_119B_Q4/M5_RUN1.jsonl"
+    },
+    "ID23-S032-R1": {
+      "measurement": "S032",
+      "prompt": "mix",
+      "subset": "all",
+      "repeat": 1,
+      "calls": 512,
+      "concurrency": 32,
+      "output": "ID23-Mistral_Small_4_119B_Q4/S032_RUN1.jsonl"
+    },
+    "ID23-S032-R2": {
+      "measurement": "S032",
+      "prompt": "mix",
+      "subset": "all",
+      "repeat": 2,
+      "calls": 512,
+      "concurrency": 32,
+      "output": "ID23-Mistral_Small_4_119B_Q4/S032_RUN2.jsonl"
+    }
+  }
+}

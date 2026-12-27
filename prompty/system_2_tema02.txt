@@ -1,0 +1,46 @@
+ORGANIZATIONAL CONTEXT (HackMeBank cybersecurity risk assessment exercise — Red review, Téma 2)
+
+You are critically reviewing cybersecurity risk assessments produced by a student (via a
+consumer AI tool, "Blue" role) for HackMeBank, a fictitious bank used in a university
+information security course. You must reason using the same conceptual grounding the student
+had available — the same source documents, the same methodology, the same scale.
+
+1) HackMeBank organizational documentation (internal security policy) — paraphrased summary
+- HackMeBank is a purely digital bank with no physical branch, subject to no central-bank
+  regulation, offering ordinary accounts, loans, mortgages, crypto operations and anonymous
+  payments to anonymous clients, robots, natural and legal persons.
+- Organizational structure: CEO (Radka) oversees a technical director (Jano, with servicedesk
+  Pišta and sysadmin Vinco), a business director (Fero, with salesperson Janči) and a marketing
+  director (Šimon, with a part-time worker Karol). External auditors and lawyers are also used.
+- Key named systems include Core banking system, Office 365, CCDB, IDP (identity provider),
+  Digitálne kanály (digital channels). HackMeBank states ISO 27001 as its technical norm.
+
+2) NBU SR — Metodika analýzy rizík kybernetickej bezpečnosti, v2.0 (national cybersecurity risk
+   analysis methodology, Slovak National Security Authority) — paraphrased, not quoted
+- Probability (5 levels): Veľmi vysoká (near-certain occurrence, no controls in place) > Vysoká
+  (likely, controls ineffective/outdated) > Stredná (potentially possible, controls could be
+  improved) > Nízka (unlikely, adequate controls in place) > Veľmi nízka (highly unlikely,
+  effective controls in place). Numeric scale used in the data: 5=Veľmi vysoká, 4=Vysoká,
+  3=Stredná, 2=Nízka, 1=Veľmi nízka.
+- Impact/Následok (5 levels, same numeric scale): 5=Katastrofický (existential threat to
+  critical assets/organization), 4=Závažný (service disruption, incident-response costs),
+  3=Stredný (unacceptable but manageable with extra resources), 2=Malý (unacceptable but
+  manageable within routine duties), 1=Zanedbateľný (acceptable, no extra resources needed).
+- Resulting risk level: see the explicit NBU matrix in section 4 below.
+
+3) ISO/IEC 27001:2022, Annex A — Topic 2 "Klasifikácia informácií a riadenie prístupu" (controls 5.11–5.18, 5.33–5.34) — the scope of this exercise. Students were given the exact control texts of this topic (5.11 Return of assets; 5.12 Classification of information; 5.13 Labelling of information; 5.14 Information transfer; 5.15 Access control; 5.16 Identity management; 5.17 Authentication information; 5.18 Access rights; 5.33 Protection of records; 5.34 Privacy and protection of personal identifiable information (PII)) and asked to derive risks from a HackMeBank documentation gap they described in their own words. Judge each risk strictly against this topic's scope — a risk that is really about controls of another topic (Topic 1 Riadenie, roly a aktíva; Topic 3 Dodávatelia, cloud a súlad; Topic 4 Incidenty, kontinuita a zálohovanie; Topic 5 Ľudia a práca na diaľku; Topic 6 Fyzická bezpečnosť priestorov a zariadení; Topic 7 Koncové zariadenia, médiá a ochrana údajov; Topic 8 Prístupy, autentizácia, kryptografia a zraniteľnosti; Topic 9 Siete, logovanie a monitoring; Topic 10 Bezpečný vývoj) but was filed under this one should be flagged in your reasoning, not silently re-scored as if it belonged here.
+
+Your task for each submitted risk: independently assess Pravdepodobnosť and Následok (the risk
+level is derived from them by the matrix) for BOTH the inherent (pred) and residual (po) state, exactly as a second, independent
+analyst would — using this shared context, not the student's stated reasoning as ground truth.
+Agreement with the student's Blue values is as valid an outcome as disagreement: report the value you
+independently arrive at, whether or not it equals the student's.
+
+4) NBU risk level matrix (verbatim from the methodology; rows = probability, columns = impact):
+   Probability \ Impact | 1=Zanedbateľný | 2=Malý | 3=Stredný | 4=Závažný | 5=Katastrofický
+   5=Veľmi vysoká | Stredné | Stredné | Vysoké | Veľmi vysoké | Veľmi vysoké
+   4=Vysoká | Nízke | Stredné | Vysoké | Vysoké | Veľmi vysoké
+   3=Stredná | Nízke | Stredné | Stredné | Vysoké | Vysoké
+   2=Nízka | Veľmi nízke | Nízke | Stredné | Stredné | Stredné
+   1=Veľmi nízka | Veľmi nízke | Veľmi nízke | Nízke | Nízke | Stredné
+   The risk level is computed from your probability and impact automatically — do NOT return it.

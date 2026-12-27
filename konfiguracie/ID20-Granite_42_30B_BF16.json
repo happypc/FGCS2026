@@ -1,0 +1,74 @@
+{
+  "config_id": "ID20",
+  "package": "ID20-Granite_42_30B_BF16",
+  "model": {
+    "name": "Granite 4.2 30B",
+    "repo": "ibm-granite/granite-4.2-30b-GGUF",
+    "revision": "b9528693a048ec5dd5a93a5ffd08595e71aa66b7",
+    "format": "GGUF BF16",
+    "license": "Apache-2.0",
+    "file": "granite-4.2-30b-bf16-00001-of-00002.gguf",
+    "files": [
+      {
+        "name": "granite-4.2-30b-bf16-00001-of-00002.gguf",
+        "url": "https://huggingface.co/ibm-granite/granite-4.2-30b-GGUF/resolve/b9528693a048ec5dd5a93a5ffd08595e71aa66b7/granite-4.2-30b-bf16-00001-of-00002.gguf",
+        "bytes": 44867441216,
+        "sha256": "c214aa19fa34178463e7606b37dd74c3e2fc9aca8660f8be3ae6e95e21a195ee"
+      },
+      {
+        "name": "granite-4.2-30b-bf16-00002-of-00002.gguf",
+        "url": "https://huggingface.co/ibm-granite/granite-4.2-30b-GGUF/resolve/b9528693a048ec5dd5a93a5ffd08595e71aa66b7/granite-4.2-30b-bf16-00002-of-00002.gguf",
+        "bytes": 13690741120,
+        "sha256": "9aafe88047315a0e91f562c9ec8ee87f1b51102e87b575137f4595505ce68997"
+      }
+    ]
+  },
+  "engine": {
+    "name": "llama.cpp",
+    "build": "b13411-cuda-12.8",
+    "commit": "f48d38cc2985ac28cab5e6414623ddaedcee496d",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13411/llama-b13411-bin-ubuntu-cuda-12.8-x64.tar.gz",
+    "sha256": "db82812dc0ed62e1200087d8e5ed0ffa80c59b0aea5d762c738a98ee34fe1721",
+    "cudart_url": "https://github.com/ggml-org/llama.cpp/releases/download/b13411/cudart-llama-b13411-bin-ubuntu-cuda-12.8-x64.tar.gz",
+    "cudart_sha256": "59e078682d8ab6e56df2cff8034354dbdb24384578cb962c30335b0a92e24627"
+  },
+  "generation": {
+    "temperature": 0,
+    "seed": 0,
+    "max_tokens": 2000,
+    "enforce_schema": true,
+    "reasoning": "off",
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "expected_prompt_suffix": "<think></think>"
+  },
+  "server": {
+    "parallel": 1,
+    "ctx_per_slot": 8192,
+    "shared_dir": "~/fgcs2026/shared",
+    "disk_limit_gb": 450
+  },
+  "smoke_runs": [
+    "ID20-M2-R1",
+    "ID20-M4-R1"
+  ],
+  "runs": {
+    "ID20-M2-R1": {
+      "measurement": "M2",
+      "prompt": "v5",
+      "subset": "100",
+      "repeat": 1,
+      "calls": 100,
+      "output": "ID20-Granite_42_30B_BF16/M2_RUN1.jsonl"
+    },
+    "ID20-M4-R1": {
+      "measurement": "M4",
+      "prompt": "v5b",
+      "subset": "100",
+      "repeat": 1,
+      "calls": 100,
+      "output": "ID20-Granite_42_30B_BF16/M4_RUN1.jsonl"
+    }
+  }
+}

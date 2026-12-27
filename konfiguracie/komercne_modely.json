@@ -1,0 +1,8 @@
+{
+  "ID01": {"model": "Claude Sonnet 4.5", "model_id": "claude-sonnet-4-5-20250929", "temperature": 0},
+  "ID02": {"model": "Claude Sonnet 5.5", "model_id": "claude-sonnet-5-5", "temperature": "predvolené vzorkovanie poskytovateľa"},
+  "ID03": {"model": "Claude Fable 5.2", "temperature": "predvolené vzorkovanie poskytovateľa", "reasoning_effort": "low"},
+  "ID04": {"model": "gpt-6.2-sol", "model_id": "gpt-6.2-sol", "temperature": "predvolené vzorkovanie poskytovateľa", "reasoning_effort": "low"},
+  "ID05": {"model": "gpt-6.2-astra", "model_id": "gpt-6.2-astra", "temperature": "predvolené vzorkovanie poskytovateľa", "reasoning_effort": "low"},
+  "ID06": {"model": "DeepSeek V4 Pro", "model_id": "deepseek-v4-pro", "temperature": 0, "thinking": "disabled"}
+}

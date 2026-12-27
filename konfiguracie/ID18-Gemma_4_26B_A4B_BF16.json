@@ -1,0 +1,124 @@
+{
+  "config_id": "ID18",
+  "package": "ID18-Gemma_4_26B_A4B_BF16",
+  "model": {
+    "name": "Gemma 4 26B-A4B",
+    "repo": "unsloth/gemma-4-26B-A4B-it-GGUF",
+    "revision": "c099eb48e663fd284577b04978a94ffccb261841",
+    "format": "GGUF BF16",
+    "license": "Apache-2.0",
+    "file": "gemma-4-26B-A4B-it-BF16-00001-of-00002.gguf",
+    "files": [
+      {
+        "name": "gemma-4-26B-A4B-it-BF16-00001-of-00002.gguf",
+        "url": "https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF/resolve/c099eb48e663fd284577b04978a94ffccb261841/BF16/gemma-4-26B-A4B-it-BF16-00001-of-00002.gguf",
+        "bytes": 49923215552,
+        "sha256": "56fb42adfb78ab308cd81675bc0f6ce4d4f3d9cccfbff4e9b053713eed976374"
+      },
+      {
+        "name": "gemma-4-26B-A4B-it-BF16-00002-of-00002.gguf",
+        "url": "https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF/resolve/c099eb48e663fd284577b04978a94ffccb261841/BF16/gemma-4-26B-A4B-it-BF16-00002-of-00002.gguf",
+        "bytes": 581922272,
+        "sha256": "c79ca03db75b9a8644cf7dca80c248f4957324410547a88cfb5b0c07875516da"
+      }
+    ]
+  },
+  "engine": {
+    "name": "llama.cpp",
+    "build": "b13411-cuda-12.8",
+    "commit": "f48d38cc2985ac28cab5e6414623ddaedcee496d",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13411/llama-b13411-bin-ubuntu-cuda-12.8-x64.tar.gz",
+    "sha256": "db82812dc0ed62e1200087d8e5ed0ffa80c59b0aea5d762c738a98ee34fe1721",
+    "cudart_url": "https://github.com/ggml-org/llama.cpp/releases/download/b13411/cudart-llama-b13411-bin-ubuntu-cuda-12.8-x64.tar.gz",
+    "cudart_sha256": "59e078682d8ab6e56df2cff8034354dbdb24384578cb962c30335b0a92e24627"
+  },
+  "generation": {
+    "temperature": 0,
+    "seed": 0,
+    "max_tokens": 2000,
+    "enforce_schema": true,
+    "reasoning": "off",
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "expected_prompt_suffix": "<|channel>thought\n<channel|>"
+  },
+  "server": {
+    "parallel": 1,
+    "ctx_per_slot": 8192,
+    "shared_dir": "~/fgcs2026/shared",
+    "disk_limit_gb": 100
+  },
+  "smoke_runs": [
+    "ID18-M1-R1",
+    "ID18-M3-R1",
+    "ID18-M5-R1"
+  ],
+  "stress_criteria": {
+    "reference": "ID18-M1-R1 a ID18-M3-R1 (subeznost 1)",
+    "platne": "pokles najviac 2 percentualne body",
+    "posun": "95 % interval priemerneho rozdielu (P, D pred a po) lezi v +-0,05 stupna",
+    "zhoda_s_Blue": "zmena najviac 2 percentualne body",
+    "zmenene_hodnoty": "len sa vykazu"
+  },
+  "runs": {
+    "ID18-M1-R1": {
+      "measurement": "M1",
+      "prompt": "v5",
+      "subset": "all",
+      "repeat": 1,
+      "calls": 7684,
+      "output": "ID18-Gemma_4_26B_A4B_BF16/M1_RUN1.jsonl"
+    },
+    "ID18-M2-R1": {
+      "measurement": "M2",
+      "prompt": "v5",
+      "subset": "100",
+      "repeat": 1,
+      "calls": 100,
+      "output": "ID18-Gemma_4_26B_A4B_BF16/M2_RUN1.jsonl"
+    },
+    "ID18-M3-R1": {
+      "measurement": "M3",
+      "prompt": "v5b",
+      "subset": "all",
+      "repeat": 1,
+      "calls": 7684,
+      "output": "ID18-Gemma_4_26B_A4B_BF16/M3_RUN1.jsonl"
+    },
+    "ID18-M4-R1": {
+      "measurement": "M4",
+      "prompt": "v5b",
+      "subset": "100",
+      "repeat": 1,
+      "calls": 100,
+      "output": "ID18-Gemma_4_26B_A4B_BF16/M4_RUN1.jsonl"
+    },
+    "ID18-M5-R1": {
+      "measurement": "M5",
+      "prompt": "m5",
+      "subset": "all",
+      "repeat": 1,
+      "calls": 7684,
+      "output": "ID18-Gemma_4_26B_A4B_BF16/M5_RUN1.jsonl"
+    },
+    "ID18-S032-R1": {
+      "measurement": "S032",
+      "prompt": "mix",
+      "subset": "all",
+      "repeat": 1,
+      "calls": 512,
+      "concurrency": 32,
+      "output": "ID18-Gemma_4_26B_A4B_BF16/S032_RUN1.jsonl"
+    },
+    "ID18-S032-R2": {
+      "measurement": "S032",
+      "prompt": "mix",
+      "subset": "all",
+      "repeat": 2,
+      "calls": 512,
+      "concurrency": 32,
+      "output": "ID18-Gemma_4_26B_A4B_BF16/S032_RUN2.jsonl"
+    }
+  }
+}
