@@ -4,6 +4,8 @@ Data and code for the article *(submitted to Future Generation Computer Systems)
 critic in cybersecurity risk assessment can be trusted: repeatability, dependence on the model, anchoring on the analyst
 values, request concurrency on a GPU and accuracy against seven experts. Code comments are in Slovak.
 
+Archived version: https://doi.org/10.5281/zenodo.25768059
+
 ## Contents
 
 | Folder | Content |
