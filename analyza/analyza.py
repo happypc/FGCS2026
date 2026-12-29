@@ -256,11 +256,36 @@ def subeznost():
                                        "zmeneny_priznak_%", "kappa_priznaku"]).set_index("beh"), "tab3_subeznost")
 
 
+def jednostupnove_nezhody():
+    """Časť 5.4: podiel nezhôd v úrovni rizika, pri ktorých sa pravdepodobnosť ani dopad nelíšia o viac než jeden stupeň.
+
+    Stav pred opatrením a po ňom sa posudzuje zvlášť; odstránené riziko (0) je samostatná úroveň.
+    """
+    riadky = []
+    behy = pd.read_csv(f"{DATA}/behy.csv").set_index("beh")
+    for b, r in behy[behy.sada == "úplná"].iterrows():
+        if b not in _behy:                                # beh bez vlastných odpovedí
+            continue
+        X = beh(b)
+        m = ~np.isnan(X[:, 0])
+        X, A = X[m], ANALYTIK[m]
+        ina = np.column_stack([uroven(X, i, i + 1) != uroven(A, i, i + 1) for i in (0, 2)])
+        do_1 = np.column_stack([abs(X[:, i:i + 2] - A[:, i:i + 2]).max(1) <= 1 for i in (0, 2)])
+        n, n1 = ina.sum(), (ina & do_1).sum()
+        riadky.append((b, r.konfiguracia, konfiguracie.model[r.konfiguracia], r.podmienka, r.meranie, n, n1, 100 * n1 / n))
+        k = b.replace("-R", "-")
+        Q.update({f"j1_{k}_{nazov}": x for nazov, x in zip(("n", "n1", "p"), riadky[-1][5:])})
+    j1 = pd.DataFrame(riadky, columns=["beh", "konfiguracia", "model", "podmienka", "meranie", "nezhody_urovne", "jednostupnove", "podiel_%"]).set_index("beh")
+    uloz(j1, "jednostupnove_nezhody")
+    Q.update(j1_min=j1["podiel_%"].min(), j1_max=j1["podiel_%"].max())
+
+
 if __name__ == "__main__":
     os.makedirs(VYSTUP, exist_ok=True)
     uplna_sada()
     overovacia_sada()
     subeznost()
+    jednostupnove_nezhody()
     with open(f"{VYSTUP}/cisla.json", "w", encoding="utf-8") as f:
         json.dump({k: round(float(v), 6) for k, v in Q.items()}, f, ensure_ascii=False, indent=1)
     print(f"\n{len(Q)} čísel -> analyza/vysledky/cisla.json")

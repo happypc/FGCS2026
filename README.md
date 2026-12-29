@@ -53,3 +53,9 @@ A measurement package is a folder with `config.json` (one file from `konfiguraci
 `SHA256SUMS` of all these files. `data/` holds both JSON schemas and `poziadavky_<prompt>.jsonl.gz` (`v5` visible, `v5b` blind, `m5` control), one
 request per line with `request_id`, `prompt`, `uloha` (topic, e.g. `uloha3`), `davka`, `risk_id`, `vyber_100`, `messages` and `text_sha256` (hash of the list of
 message texts). Then run `bash code/setup.sh` and `sbatch code/job.sh <Run ID>`. API keys are read only from environment variables.
+
+## License
+
+- Code (`analyza/*.py`, `meranie/`, `requirements.txt`): MIT License, see `LICENSE`.
+- Data, prompts, configurations and results (`data/`, `prompty/`, `konfiguracie/`, `analyza/vysledky/`): Creative Commons Attribution
+  4.0 International (CC BY 4.0), see `LICENSE-DATA`.
